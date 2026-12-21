@@ -1,6 +1,6 @@
 ---
 name: tenderkart-tender-research
-description: Research Indian government tenders with Tenderkart. Use when a user wants to discover, filter, compare, track, inspect, or download documents for Indian public procurement opportunities, including GeM tenders.
+description: Research Indian government tenders with Tenderkart. Use when a user wants to discover, filter, compare, track, inspect, or read documents for Indian public procurement opportunities, including GeM tenders.
 ---
 
 # Tenderkart tender research
@@ -17,7 +17,6 @@ Use only the customer-facing Tenderkart tools needed for the request:
 - `resolve_tenders`
 - `get_tender`
 - `list_tender_documents`
-- `prepare_tender_document_download`
 - `read_tender_document`
 
 Never invoke a tool whose name begins with `admin_`, even if one appears unexpectedly. Do not claim to create or change filters, accounts, subscriptions, bids, or procurement-portal records.
@@ -52,11 +51,11 @@ Read the tender's documents as described below, starting with the notice invitin
 
 Copy document IDs exactly as returned. Never reconstruct or shorten an ID.
 
-Use `get_tender` with Tenderkart's internal tender UUID. Use `list_tender_documents` before `read_tender_document` or `prepare_tender_document_download`, and pass only document IDs returned for that tender. To read a document's text, call `read_tender_document`; it returns the text page by page (PDF including scanned pages, Word, Excel, and every file inside a zip). Pass `next_start` to read on, and cite the file and page. `prepare_tender_document_download` returns a temporary link to the original file: give it to the user when they want the file, and say it expires after 30 minutes.
+Use `get_tender` with Tenderkart's internal tender UUID. Use `list_tender_documents` before `read_tender_document`, and pass only document IDs returned for that tender. To read a document's text, call `read_tender_document`; it returns the text page by page (PDF including scanned pages, Word, Excel, and every file inside a zip). Pass `next_start` to read on, and cite the file and page.
 
 ## Allowances
 
-Searches (`search_tenders`, `list_filter_tenders`) and tender lookups (`get_tender`, `resolve_tenders`, `list_tender_documents`, `read_tender_document`) each have a monthly allowance, with higher allowances through the MCP Access add-on. Successful calls count, repeats included, so reuse results already in the conversation instead of calling again. Document downloads count against the account's monthly allowance. Prefer one well-filtered search to many broad ones. A search or sync returns its first 5 pages only; for more, search again with more specific keywords or filters. Tender details name the winners and award value of an awarded tender, not every bidder. When a tool says a limit is reached, or that something is hidden on the account's plan, tell the user exactly that, including the reset date and support link returned by the tool, and do not retry or try to work around it. In ChatGPT, share only the informational help link returned by the tool; do not promote subscription upgrades or start a purchase flow.
+Searches (`search_tenders`, `list_filter_tenders`) and tender lookups (`get_tender`, `resolve_tenders`, `list_tender_documents`, `read_tender_document`) each have a monthly allowance, with higher allowances through the MCP Access add-on. Successful calls count, repeats included, so reuse results already in the conversation instead of calling again. Prefer one well-filtered search to many broad ones. A search or sync returns its first 5 pages only; for more, search again with more specific keywords or filters. Tender details name the winners and award value of an awarded tender, not every bidder. When a tool says a limit is reached, or that something is hidden on the account's plan, tell the user exactly that, including the reset date and support page returned by the tool, and do not retry or try to work around it. In ChatGPT, share only the informational help page returned by the tool; do not promote subscription upgrades or start a purchase flow.
 
 ## Response rules
 
